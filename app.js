@@ -188,7 +188,7 @@
           <p style="font-size:0.88rem; color:var(--ink-secondary);">${escapeHtml(plan.sottotitolo)}</p>
         </div>
         <button type="button" class="btn-primary-share" data-save-plan="${escapeHtml(allIdsInPlan.join(','))}">
-          ♥ Aggiungi tappe ai Scelti
+          ♥ Aggiungi tappe agli Scelti
         </button>
       </div>
       <div class="days-stack">
@@ -455,7 +455,7 @@
         persistLocal();
         renderExplore();
         updateCounters();
-        showToast(`${ids.length} tappe aggiunte ai Scelti!`);
+        showToast(`${ids.length} tappe aggiunte agli Scelti!`);
       }
     });
 
@@ -472,7 +472,7 @@
       renderExplore();
       renderSavedList();
       updateCounters();
-      showToast('Top 10 tappe aggiunte ai Scelti!');
+      showToast('Top 10 tappe aggiunte agli Scelti!');
     });
 
     document.getElementById('btn-clear-list')?.addEventListener('click', () => {

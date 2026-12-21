@@ -748,9 +748,9 @@ button, input, a {
 
 .step-head {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
 }
 
 .step-time {
