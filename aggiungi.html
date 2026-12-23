@@ -238,6 +238,22 @@
             TikTok / video URL <span class="hint">(opzionale)</span>
             <input type="url" id="tiktok_url" placeholder="https://www.tiktok.com/..." />
           </label>
+          <label>
+            Sito ufficiale <span class="hint">(opzionale)</span>
+            <input type="url" id="website" placeholder="https://..." />
+          </label>
+          <label>
+            Biglietti <span class="hint">(opzionale)</span>
+            <input type="url" id="tickets_url" placeholder="https://..." />
+          </label>
+          <label>
+            Instagram <span class="hint">(opzionale)</span>
+            <input type="url" id="instagram" placeholder="https://www.instagram.com/..." />
+          </label>
+          <label>
+            Resident Advisor <span class="hint">(opzionale)</span>
+            <input type="url" id="ra_url" placeholder="https://ra.co/..." />
+          </label>
           <label class="full">
             Descrizione breve *
             <textarea id="verdetto" required placeholder="Due righe che spiegano perché vale la pena andarci."></textarea>
@@ -434,6 +450,10 @@
         $('fascia').value = place.fascia || 'free';
         $('tempo').value = place.tempo || '';
         $('tiktok_url').value = place.tiktok_url || '';
+        $('website').value = place.website || '';
+        $('tickets_url').value = place.tickets_url || '';
+        $('instagram').value = place.instagram || '';
+        $('ra_url').value = place.ra_url || '';
         $('verdetto').value = place.verdetto || '';
         $('dritta').value = place.dritta || '';
         $('lat').value = Number.isFinite(place.lat) ? place.lat : '';
@@ -490,8 +510,10 @@
         });
         const quando = $('quando').value.trim();
         if (quando) place.quando = quando; else delete place.quando;
-        const tiktok = $('tiktok_url').value.trim();
-        if (tiktok) place.tiktok_url = tiktok; else delete place.tiktok_url;
+        [['tiktok_url', 'tiktok_url'], ['website', 'website'], ['tickets_url', 'tickets_url'], ['instagram', 'instagram'], ['ra_url', 'ra_url']].forEach(([inputId, field]) => {
+          const value = $(inputId).value.trim();
+          if (value) place[field] = value; else delete place[field];
+        });
         if (latRaw !== '' && lngRaw !== '' && Number.isFinite(Number(latRaw)) && Number.isFinite(Number(lngRaw))) {
           place.lat = Number(latRaw);
           place.lng = Number(lngRaw);

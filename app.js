@@ -27,6 +27,8 @@
 
   const SVG_PIN = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
   const SVG_PLAY = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>`;
+  const SVG_LINK = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+  const SVG_TICKET = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a3 3 0 0 1 0 6v4a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-4a3 3 0 0 1 0-6V5a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg>`;
   const SVG_COMPASS = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`;
 
   const STORAGE_KEY = 'monaco_trip_scelti_v1';
@@ -120,6 +122,18 @@
 
     const actions = [];
     actions.push(`<a class="btn-action btn-maps" href="${escapeHtml(mapsUrl(p))}" target="_blank" rel="noopener noreferrer">${SVG_PIN}<span>Google Maps</span></a>`);
+    if (p.website) {
+      actions.push(`<a class="btn-action btn-website" href="${escapeHtml(p.website)}" target="_blank" rel="noopener noreferrer">${SVG_LINK}<span>Sito</span></a>`);
+    }
+    if (p.tickets_url) {
+      actions.push(`<a class="btn-action btn-tickets" href="${escapeHtml(p.tickets_url)}" target="_blank" rel="noopener noreferrer">${SVG_TICKET}<span>Biglietti</span></a>`);
+    }
+    if (p.instagram) {
+      actions.push(`<a class="btn-action btn-instagram" href="${escapeHtml(p.instagram)}" target="_blank" rel="noopener noreferrer">${SVG_LINK}<span>Instagram</span></a>`);
+    }
+    if (p.ra_url) {
+      actions.push(`<a class="btn-action btn-ra" href="${escapeHtml(p.ra_url)}" target="_blank" rel="noopener noreferrer">${SVG_LINK}<span>RA</span></a>`);
+    }
     if (p.tiktok_url) {
       actions.push(`<a class="btn-action btn-tiktok" href="${escapeHtml(p.tiktok_url)}" target="_blank" rel="noopener noreferrer" title="Video TikTok di ${escapeHtml(p.tiktok_creator || '')}">${SVG_PLAY}<span>Video TikTok</span></a>`);
     }
@@ -140,7 +154,7 @@
           ${p.verdetto ? `<p class="card-verdict">${escapeHtml(p.verdetto)}</p>` : ''}
           <div class="meta-list">${metaTags.join('')}</div>
           ${p.dritta ? `<div class="tip-box"><span class="tip-label">Dritta</span>${escapeHtml(p.dritta)}</div>` : ''}
-          <div class="card-actions" style="grid-template-columns:repeat(${actions.length},minmax(0,1fr));">
+          <div class="card-actions" style="grid-template-columns:repeat(auto-fit,minmax(96px,1fr));">
             ${actions.join('')}
           </div>
         </div>
@@ -156,7 +170,8 @@
       if (state.sunsetOnly && !p.sunset) return false;
       if (state.indoorOnly && !p.indoor) return false;
       if (q) {
-        const hay = `${p.nome} ${p.quartiere || ''} ${p.verdetto || ''} ${p.dritta || ''} ${p.prezzo || ''} ${p.quando || ''} ${p.tags || ''}`.toLowerCase();
+        const tags = Array.isArray(p.tags) ? p.tags.join(' ') : (p.tags || '');
+        const hay = `${p.nome} ${p.quartiere || ''} ${p.verdetto || ''} ${p.dritta || ''} ${p.prezzo || ''} ${p.quando || ''} ${tags}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -318,14 +333,18 @@
         iconAnchor: [9, 9],
       });
       const marker = L.marker([p.lat, p.lng], { icon }).addTo(leafletMap);
+      const popupLinks = [`<a href="${escapeHtml(mapsUrl(p))}" target="_blank" rel="noopener" style="flex:1;text-align:center;background:#191816;color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:0.76rem;font-weight:700;">Google Maps</a>`];
+      if (p.website) popupLinks.push(`<a href="${escapeHtml(p.website)}" target="_blank" rel="noopener" style="flex:1;text-align:center;background:#F9EAE4;color:#B85233;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:0.76rem;font-weight:700;">Sito</a>`);
+      if (p.tickets_url) popupLinks.push(`<a href="${escapeHtml(p.tickets_url)}" target="_blank" rel="noopener" style="flex:1;text-align:center;background:#F9EAE4;color:#B85233;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:0.76rem;font-weight:700;">Biglietti</a>`);
+      if (p.instagram) popupLinks.push(`<a href="${escapeHtml(p.instagram)}" target="_blank" rel="noopener" style="flex:1;text-align:center;background:#F9EAE4;color:#B85233;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:0.76rem;font-weight:700;">Instagram</a>`);
+      if (p.tiktok_url) popupLinks.push(`<a href="${escapeHtml(p.tiktok_url)}" target="_blank" rel="noopener" style="flex:1;text-align:center;background:#F9EAE4;color:#B85233;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:0.76rem;font-weight:700;">Video TikTok</a>`);
       marker.bindPopup(`
         <div style="min-width:210px;max-width:250px;font-family:'Plus Jakarta Sans',sans-serif;">
           <img src="${escapeHtml(p.img)}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:7px;" />
           <div style="font-weight:700;font-size:0.95rem;margin-bottom:3px;color:#191816;">${escapeHtml(p.nome)}</div>
-          <div style="font-size:0.78rem;color:#45413B;margin-bottom:8px;">${escapeHtml(p.prezzo)} · ${escapeHtml(p.quartiere)}</div>
-          <div style="display:flex;gap:6px;">
-            <a href="${escapeHtml(mapsUrl(p))}" target="_blank" rel="noopener" style="flex:1;text-align:center;background:#191816;color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:0.76rem;font-weight:700;">Google Maps</a>
-            <a href="${escapeHtml(p.tiktok_url)}" target="_blank" rel="noopener" style="flex:1;text-align:center;background:#F9EAE4;color:#B85233;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:0.76rem;font-weight:700;">Video TikTok</a>
+          <div style="font-size:0.78rem;color:#45413B;margin-bottom:8px;">${escapeHtml([p.quando, p.prezzo, p.quartiere].filter(Boolean).join(' · '))}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${popupLinks.join('')}
           </div>
         </div>
       `);
