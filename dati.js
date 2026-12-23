@@ -1,4 +1,4 @@
-// Dataset curato Monaco di Baviera — 46 tappe verificate + 150 TikTok reali
+// Dataset Monaco 2026 (fallback offline generato da places.json)
 window.MONACO_LUOGHI = [
   {
     "id": "marienplatz",
@@ -264,7 +264,11 @@ window.MONACO_LUOGHI = [
     "dritta": "Abbinalo nella stessa serata ad Alte Utting (distano 400 metri a piedi!). Controlla il calendario weekend per mercatini vintage, concerti o clubbing.",
     "maps_q": "Bahnwärter Thiel, Tumblingerstraße 45, München",
     "tiktok_url": "https://www.tiktok.com/@fedelefreaks/video/7415654226208017697",
-    "tiktok_creator": "@fedelefreaks"
+    "tiktok_creator": "@fedelefreaks",
+    "generi": [
+      "techno",
+      "house"
+    ]
   },
   {
     "id": "justizpalast",
@@ -873,9 +877,506 @@ window.MONACO_LUOGHI = [
     "maps_q": "Partnachklamm, Garmisch-Partenkirchen",
     "tiktok_url": "https://www.tiktok.com/@inviaggioconnik/video/7715874824882588961",
     "tiktok_creator": "@inviaggioconnik"
+  },
+  {
+    "id": "event-rote-sonne-2026-12-24",
+    "nome": "RS:CommunityNight pres. by Unknown Future · Rote Sonne",
+    "cat": "event",
+    "quartiere": "Altstadt-Lehel · Maximiliansplatz 5 (Rote Sonne)",
+    "prezzo": "Da 2 €",
+    "fascia": "low",
+    "tempo": "Dalle 23:00",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.14218,
+    "lng": 11.57014,
+    "img": "img/placeholder.svg",
+    "verdetto": "Serata techno ed elettronica con line-up a sorpresa per la Vigilia di Natale.",
+    "dritta": "Biglietti a partire da 2 € su clubrotesonne.ticket.io. Mercoledì 23 nessun evento di clubbing in calendario.",
+    "maps_q": "Rote Sonne, Maximiliansplatz 5, München",
+    "website": "https://www.rote-sonne.com",
+    "tickets_url": "https://clubrotesonne.ticket.io",
+    "instagram": "https://www.instagram.com/clubrotesonne/",
+    "quando": "Gio 24 dic",
+    "tags": [
+      "techno",
+      "elettronica",
+      "clubbing",
+      "vigilia",
+      "notte"
+    ],
+    "generi": [
+      "techno"
+    ]
+  },
+  {
+    "id": "event-rote-sonne-2026-12-25",
+    "nome": "Supergarryklein · Rote Sonne",
+    "cat": "event",
+    "quartiere": "Altstadt-Lehel · Maximiliansplatz 5 (Rote Sonne)",
+    "prezzo": "Biglietti online",
+    "fascia": "paid",
+    "tempo": "Dalle 23:00",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.14218,
+    "lng": 11.57014,
+    "img": "img/placeholder.svg",
+    "verdetto": "Serata queer techno/house con CALLHERDOG, Colectivo Racha, Erhyc b2b DJ handbag e Meg10.",
+    "dritta": "Natale al Rote Sonne: biglietti su clubrotesonne.ticket.io.",
+    "maps_q": "Rote Sonne, Maximiliansplatz 5, München",
+    "website": "https://www.rote-sonne.com",
+    "tickets_url": "https://clubrotesonne.ticket.io",
+    "instagram": "https://www.instagram.com/clubrotesonne/",
+    "quando": "Ven 25 dic",
+    "tags": [
+      "techno",
+      "house",
+      "queer",
+      "clubbing",
+      "natale",
+      "notte"
+    ],
+    "generi": [
+      "techno",
+      "house"
+    ]
+  },
+  {
+    "id": "event-rote-sonne-2026-12-26",
+    "nome": "Lucid Glow · Rote Sonne",
+    "cat": "event",
+    "quartiere": "Altstadt-Lehel · Maximiliansplatz 5 (Rote Sonne)",
+    "prezzo": "Da 12 €",
+    "fascia": "paid",
+    "tempo": "Dalle 23:00",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.14218,
+    "lng": 11.57014,
+    "img": "img/placeholder.svg",
+    "verdetto": "Serata techno, trance ed elettronica con BONDE b2b Niob & Tantal, Massagio e Spacer Woman.",
+    "dritta": "Ingresso da 12 €; biglietti su clubrotesonne.ticket.io.",
+    "maps_q": "Rote Sonne, Maximiliansplatz 5, München",
+    "website": "https://www.rote-sonne.com",
+    "tickets_url": "https://clubrotesonne.ticket.io",
+    "instagram": "https://www.instagram.com/clubrotesonne/",
+    "quando": "Sab 26 dic",
+    "tags": [
+      "techno",
+      "trance",
+      "elettronica",
+      "clubbing",
+      "notte"
+    ],
+    "generi": [
+      "techno"
+    ]
+  },
+  {
+    "id": "event-pimpernel-2026-12-23",
+    "nome": "Robotiq · Pimpernel",
+    "cat": "event",
+    "quartiere": "Glockenbachviertel · Müllerstraße 56 (Sendlinger Tor)",
+    "prezzo": "Gratis prima di mezzanotte · poi 8 €",
+    "fascia": "low",
+    "tempo": "22:00–07:00",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.13234,
+    "lng": 11.56726,
+    "img": "img/placeholder.svg",
+    "verdetto": "DJ set elettronico per tutta la notte. Stasera il Pimpernel è aperto dalle 22 fino alle 7.",
+    "dritta": "Ingresso gratuito prima di mezzanotte, poi 8 € alla porta. Non accetta prenotazioni. Tel. +49 89 23237156.",
+    "maps_q": "Pimpernel, Müllerstraße 56, München",
+    "website": "https://www.pimpernel.de",
+    "instagram": "https://www.instagram.com/pimpernel_1970/",
+    "ra_url": "https://ra.co/clubs/17596",
+    "quando": "Mer 23 dic",
+    "tags": [
+      "elettronica",
+      "electro",
+      "house",
+      "disco",
+      "techno",
+      "clubbing",
+      "notte"
+    ],
+    "generi": [
+      "house",
+      "techno"
+    ]
+  },
+  {
+    "id": "event-pimpernel-2026-12-24",
+    "nome": "Sonson · Pimpernel",
+    "cat": "event",
+    "quartiere": "Glockenbachviertel · Müllerstraße 56 (Sendlinger Tor)",
+    "prezzo": "Gratis prima di mezzanotte · poi 8 €",
+    "fascia": "low",
+    "tempo": "22:00–06:00",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.13234,
+    "lng": 11.56726,
+    "img": "img/placeholder.svg",
+    "verdetto": "Sonorità electro e house per la serata della Vigilia.",
+    "dritta": "Apertura alle 22, chiusura alle 6. Gratis prima di mezzanotte, poi 8 €; nessuna prenotazione.",
+    "maps_q": "Pimpernel, Müllerstraße 56, München",
+    "website": "https://www.pimpernel.de",
+    "instagram": "https://www.instagram.com/pimpernel_1970/",
+    "ra_url": "https://ra.co/clubs/17596",
+    "quando": "Gio 24 dic",
+    "tags": [
+      "electro",
+      "house",
+      "clubbing",
+      "vigilia",
+      "notte"
+    ],
+    "generi": [
+      "house"
+    ]
+  },
+  {
+    "id": "event-pimpernel-2026-12-25",
+    "nome": "Pimpernel All Night Long con Jan Rieg",
+    "cat": "event",
+    "quartiere": "Glockenbachviertel · Müllerstraße 56 (Sendlinger Tor)",
+    "prezzo": "Gratis prima di mezzanotte · poi 8 €",
+    "fascia": "low",
+    "tempo": "22:00–07:00",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.13234,
+    "lng": 11.56726,
+    "img": "img/placeholder.svg",
+    "verdetto": "House, deep/tech house ed electro con Jan Rieg per tutta la notte di Natale.",
+    "dritta": "Dalle 22 alle 7. Ingresso gratuito prima di mezzanotte, poi 8 €; non accetta prenotazioni.",
+    "maps_q": "Pimpernel, Müllerstraße 56, München",
+    "website": "https://www.pimpernel.de",
+    "instagram": "https://www.instagram.com/pimpernel_1970/",
+    "ra_url": "https://ra.co/clubs/17596",
+    "quando": "Ven 25 dic",
+    "tags": [
+      "house",
+      "deep house",
+      "tech house",
+      "electro",
+      "clubbing",
+      "natale",
+      "notte"
+    ],
+    "generi": [
+      "house"
+    ]
+  },
+  {
+    "id": "event-pimpernel-2026-12-26",
+    "nome": "Pimpernel All Night Long con Steffen Lengler",
+    "cat": "event",
+    "quartiere": "Glockenbachviertel · Müllerstraße 56 (Sendlinger Tor)",
+    "prezzo": "Gratis prima di mezzanotte · poi 8 €",
+    "fascia": "low",
+    "tempo": "22:00–07:00",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.13234,
+    "lng": 11.56726,
+    "img": "img/placeholder.svg",
+    "verdetto": "House ed electro con Steffen Lengler per la notte di Santo Stefano.",
+    "dritta": "Dalle 22 alle 7. Ingresso gratuito prima di mezzanotte, poi 8 €; nessuna prenotazione.",
+    "maps_q": "Pimpernel, Müllerstraße 56, München",
+    "website": "https://www.pimpernel.de",
+    "instagram": "https://www.instagram.com/pimpernel_1970/",
+    "ra_url": "https://ra.co/clubs/17596",
+    "quando": "Sab 26 dic",
+    "tags": [
+      "house",
+      "electro",
+      "clubbing",
+      "notte"
+    ],
+    "generi": [
+      "house"
+    ]
+  },
+  {
+    "id": "event-bahnwaerter-thiel-2026-12-23",
+    "nome": "Mondscheinexpress · Bahnwärter Thiel",
+    "cat": "event",
+    "quartiere": "Ludwigsvorstadt · Tumblingerstraße 45",
+    "prezzo": "Gratis",
+    "fascia": "free",
+    "tempo": "17:00–22:00",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.12227,
+    "lng": 11.55484,
+    "img": "img/placeholder.svg",
+    "verdetto": "Chiusura del festival invernale con B2B DJ set di DJ Hotwaffle & Bernd Bugatti e pan:tau tra elettronica e live.",
+    "dritta": "Dalle 17 alle 22, ingresso gratuito. Giovedì 24 nessun evento notturno di clubbing segnalato.",
+    "maps_q": "Bahnwärter Thiel, Tumblingerstraße 45, München",
+    "website": "https://www.bahnwaerterthiel.de",
+    "instagram": "https://www.instagram.com/bahnwaerterthiel/",
+    "quando": "Mer 23 dic",
+    "tags": [
+      "elettronica",
+      "live",
+      "festival",
+      "gratis",
+      "notte"
+    ],
+    "generi": [
+      "techno",
+      "house"
+    ]
+  },
+  {
+    "id": "event-bahnwaerter-thiel-2026-12-25",
+    "nome": "Freitag mit Dominik Eulberg · Bahnwärter Thiel",
+    "cat": "event",
+    "quartiere": "Ludwigsvorstadt · Tumblingerstraße 45",
+    "prezzo": "10–15 €",
+    "fascia": "low",
+    "tempo": "Dalle 22:00",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.12227,
+    "lng": 11.55484,
+    "img": "img/placeholder.svg",
+    "verdetto": "Techno melodica ed elettronica con Dominik Eulberg la sera di Natale.",
+    "dritta": "Dalle 22, ingresso 10–15 €.",
+    "maps_q": "Bahnwärter Thiel, Tumblingerstraße 45, München",
+    "website": "https://www.bahnwaerterthiel.de",
+    "instagram": "https://www.instagram.com/bahnwaerterthiel/",
+    "quando": "Ven 25 dic",
+    "tags": [
+      "techno",
+      "melodic techno",
+      "elettronica",
+      "clubbing",
+      "natale",
+      "notte"
+    ],
+    "generi": [
+      "techno"
+    ]
+  },
+  {
+    "id": "event-bahnwaerter-thiel-2026-12-26",
+    "nome": "Samstag mit Fabian Krooss · Bahnwärter Thiel",
+    "cat": "event",
+    "quartiere": "Ludwigsvorstadt · Tumblingerstraße 45",
+    "prezzo": "Prezzo da verificare",
+    "fascia": "paid",
+    "tempo": "Dalle 22:00",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.12227,
+    "lng": 11.55484,
+    "img": "img/placeholder.svg",
+    "verdetto": "Techno ed elettronica con Fabian Krooss, Bonjour Ben, Karlo Kurbel, Lisa Luka e SAXØNWAX.",
+    "dritta": "Dalle 22; verificare biglietti e dettagli sul sito ufficiale.",
+    "maps_q": "Bahnwärter Thiel, Tumblingerstraße 45, München",
+    "website": "https://www.bahnwaerterthiel.de",
+    "instagram": "https://www.instagram.com/bahnwaerterthiel/",
+    "quando": "Sab 26 dic",
+    "tags": [
+      "techno",
+      "elettronica",
+      "clubbing",
+      "notte"
+    ],
+    "generi": [
+      "techno"
+    ]
+  },
+  {
+    "id": "event-goldener-reiter-2026-12-23",
+    "nome": "Homecoming · Goldener Reiter",
+    "cat": "event",
+    "quartiere": "Altstadt-Lehel · Theklastraße 1 (sotto SPIN)",
+    "prezzo": "12 € (gratis entrando prima allo SPIN)",
+    "fascia": "low",
+    "tempo": "23:00–05:00",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.13258,
+    "lng": 11.5729,
+    "img": "img/placeholder.svg",
+    "verdetto": "Titi e Stoner suonano un mix di house, hard techno e industrial techno.",
+    "dritta": "Ingresso 12 €, gratis se entri prima al bar SPIN nello stesso seminterrato prima dell'apertura del club. Per il 24–26 dicembre il programma natalizio non è pubblicato: verifica le storie Instagram.",
+    "maps_q": "Goldener Reiter, Theklastraße 1, München",
+    "website": "https://www.goldenerreiter.club",
+    "instagram": "https://www.instagram.com/goldenerreiter.club/",
+    "quando": "Mer 23 dic",
+    "tags": [
+      "hard techno",
+      "industrial techno",
+      "house",
+      "clubbing",
+      "notte"
+    ],
+    "generi": [
+      "techno",
+      "house"
+    ]
+  },
+  {
+    "id": "event-backstage-2026-12-25",
+    "nome": "Drum and Bass Bundesliga X-Mas Special · Backstage",
+    "cat": "event",
+    "quartiere": "Neuhausen-Nymphenburg · Reitknechtstraße 6 (Hirschgarten)",
+    "prezzo": "Prevendita 6,66 € · cassa 10 €",
+    "fascia": "low",
+    "tempo": "Dalle 20:00",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.14498,
+    "lng": 11.52197,
+    "img": "img/placeholder.svg",
+    "verdetto": "La serata più vicina al mondo dubstep e bass music con ritmi spezzati e bassi pesanti (Bassmeditation).",
+    "dritta": "Apertura alle 20. Prevendita 6,66 €, cassa serale 10 €. Mercoledì 23 e giovedì 24 nessun evento elettronico.",
+    "maps_q": "Backstage München, Reitknechtstraße 6, München",
+    "website": "https://www.backstage.info",
+    "instagram": "https://www.instagram.com/backstagemunich/",
+    "quando": "Ven 25 dic",
+    "tags": [
+      "drum and bass",
+      "dubstep",
+      "bass music",
+      "elettronica",
+      "clubbing",
+      "natale"
+    ],
+    "generi": [
+      "dnb"
+    ]
+  },
+  {
+    "id": "event-backstage-2026-12-26",
+    "nome": "CORE ALL OVER · Backstage (metal/alternative)",
+    "cat": "event",
+    "quartiere": "Neuhausen-Nymphenburg · Reitknechtstraße 6 (Hirschgarten)",
+    "prezzo": "Prezzo da verificare",
+    "fascia": "paid",
+    "tempo": "Verificare orario",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.14498,
+    "lng": 11.52197,
+    "img": "img/placeholder.svg",
+    "verdetto": "Serata metal/alternative: NON elettronica (da escludere se cerchi clubbing elettronico).",
+    "dritta": "Inserita solo per completezza del programma Backstage: controlla orari e biglietti sul sito ufficiale.",
+    "maps_q": "Backstage München, Reitknechtstraße 6, München",
+    "website": "https://www.backstage.info",
+    "instagram": "https://www.instagram.com/backstagemunich/",
+    "quando": "Sab 26 dic",
+    "tags": [
+      "metal",
+      "alternative",
+      "concerto",
+      "non elettronica"
+    ],
+    "generi": [
+      "rock"
+    ]
+  },
+  {
+    "id": "event-neuraum-2026-12-25",
+    "nome": "FRIENDSMAS · Neuraum",
+    "cat": "event",
+    "quartiere": "Hauptbahnhof · Arnulfstraße 17 (Hackerbrücke)",
+    "prezzo": "Prezzo da verificare",
+    "fascia": "paid",
+    "tempo": "Dalle 22:30/23:00",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.14235,
+    "lng": 11.55118,
+    "img": "img/placeholder.svg",
+    "verdetto": "Apertura di 4 sale (la Mainarea resta chiusa): EDM e club music nel Salon, melodic techno sulla Terrasse, più Galerie e Keksdose.",
+    "dritta": "Mercoledì 23 e giovedì 24 il Neuraum è chiuso. Verifica orari e prevendite sul sito ufficiale.",
+    "maps_q": "Neuraum, Arnulfstraße 17, München",
+    "website": "https://www.neuraum.de",
+    "instagram": "https://www.instagram.com/neuraum_muc/",
+    "quando": "Ven 25 dic",
+    "tags": [
+      "edm",
+      "melodic techno",
+      "club",
+      "clubbing",
+      "natale",
+      "notte"
+    ],
+    "generi": [
+      "edm",
+      "techno"
+    ]
+  },
+  {
+    "id": "event-neuraum-2026-12-26",
+    "nome": "Programmazione regolare del sabato · Neuraum",
+    "cat": "event",
+    "quartiere": "Hauptbahnhof · Arnulfstraße 17 (Hackerbrücke)",
+    "prezzo": "Prezzo da verificare",
+    "fascia": "paid",
+    "tempo": "Verificare orario",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.14235,
+    "lng": 11.55118,
+    "img": "img/placeholder.svg",
+    "verdetto": "Programmazione regolare del sabato: multi-sala con EDM/Charts nella Mainarea e techno nel Club (dettagli da confermare).",
+    "dritta": "Verificare dettagli e prevendite sul sito ufficiale neuraum.de o Instagram @neuraum_muc.",
+    "maps_q": "Neuraum, Arnulfstraße 17, München",
+    "website": "https://www.neuraum.de",
+    "instagram": "https://www.instagram.com/neuraum_muc/",
+    "quando": "Sab 26 dic",
+    "tags": [
+      "edm",
+      "techno",
+      "club",
+      "clubbing",
+      "notte"
+    ],
+    "generi": [
+      "edm",
+      "techno"
+    ]
+  },
+  {
+    "id": "event-sonder-2026-12-26",
+    "nome": "NO WAR MUNICH · SONDER",
+    "cat": "event",
+    "quartiere": "Werksviertel · vicino Ostbahnhof",
+    "prezzo": "Prezzo da verificare",
+    "fascia": "paid",
+    "tempo": "23:00–06:00",
+    "indoor": true,
+    "sunset": false,
+    "lat": 48.1251,
+    "lng": 11.6106,
+    "img": "img/placeholder.svg",
+    "verdetto": "Prima edizione dedicata a hard techno e industrial techno con Rikhter (Live), O.B.I., Neon Graveyard e Lukas Meunier.",
+    "dritta": "Dalle 23 alle 6. Mercoledì 23 – venerdì 25 nessun evento in programma.",
+    "maps_q": "SONDER, Werksviertel, München",
+    "website": "https://www.sondermunich.com",
+    "instagram": "https://www.instagram.com/sonder.munich/",
+    "quando": "Sab 26 dic",
+    "tags": [
+      "hard techno",
+      "industrial techno",
+      "elettronica",
+      "clubbing",
+      "notte"
+    ],
+    "generi": [
+      "techno"
+    ]
   }
 ];
-
 window.MONACO_ITINERARI = {
   "2g": {
     "titolo": "Weekend Perfetto (2 Giorni)",
@@ -1096,7 +1597,6 @@ window.MONACO_ITINERARI = {
     ]
   }
 };
-
 window.MONACO_DRITTE = [
   {
     "icona": "🚆",

@@ -1,173 +1,43 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monaco di Baviera — Classici, Posti Fighi &amp; Angoli Tranquilli</title>
-  <meta name="description" content="Guida pratica e interattiva per organizzare il viaggio a Monaco di Baviera tra tappe imperdibili, posti insoliti, parchi tranquilli, birrerie vere, mappa e lista condivisibile col gruppo." />
-  <meta property="og:title" content="Monaco di Baviera — Guida Interattiva di Gruppo" />
-  <meta property="og:description" content="62 posti tra Must-See, Cose Fighe, Relax, Birrerie, Gite in Treno e 16 serate clubbing 24–26 dicembre. Scegli i preferiti col ♥ e condividi il link col gruppo!" />
-  <meta property="og:image" content="https://03gilbe-design.github.io/monaco-trip/assets/img/marienplatz.jpg" />
-  <meta property="og:url" content="https://03gilbe-design.github.io/monaco-trip/" />
-  <meta property="og:type" content="website" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#090C12" />
+<title>Monaco 2026 · Esplora</title>
+<meta name="description" content="Monaco di Baviera 22–26 dicembre: capolavori, storia, posti fighi, birrerie, gite e serate clubbing. Mappa, giorni e lista condivisibile col gruppo." />
+<meta property="og:title" content="Monaco 2026 · Guida di gruppo" />
+<meta property="og:description" content="62 posti tra Must-See, Cose Fighe, Relax, Birrerie, Gite in Treno e 16 serate clubbing 23–26 dicembre." />
+<meta property="og:image" content="https://03gilbe-design.github.io/monaco-trip/assets/img/marienplatz.jpg" />
+<meta property="og:url" content="https://03gilbe-design.github.io/monaco-trip/" />
+<meta property="og:type" content="website" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+<link rel="stylesheet" href="styles.css?v=14" />
 </head>
-<body>
+<body data-theme="night">
 
-  <header class="top-header">
-    <div class="container header-grid">
-      <div>
-        <span class="eyebrow">München · Trip Planner</span>
-        <h1 class="hero-title">Monaco di Baviera</h1>
-        <p class="hero-sub">Grandi classici, posti fighi fuori dai radar, parchi tranquilli e birrerie vere — salva i preferiti col ♥ e manda il link delle scelte al gruppo.</p>
-      </div>
-      <div class="header-quick-stats">
-        <div class="stat-chip">
-          <span class="stat-num" id="stat-tot-places">62</span>
-          <span class="stat-lbl">Tappe scelte</span>
-        </div>
-        <div class="stat-chip">
-          <span class="stat-num">2–4g</span>
-          <span class="stat-lbl">Itinerari pronti</span>
-        </div>
-        <div class="stat-chip">
-          <span class="stat-num">~5h</span>
-          <span class="stat-lbl">Treno da VR/TN</span>
-        </div>
-      </div>
-    </div>
-  </header>
+<header class="app-header hidden" id="dayHeader">
+  <div class="days-bar" id="daysBar"></div>
+</header>
 
-  <nav class="sticky-nav" aria-label="Sezioni guida">
-    <div class="container nav-row">
-      <div class="nav-tabs">
-        <button type="button" class="nav-tab is-active" data-view="esplora">
-          <span>Luoghi</span>
-          <span class="badge-count" id="nav-count-all">62</span>
-        </button>
-        <button type="button" class="nav-tab" data-view="itinerari">
-          <span>Itinerari</span>
-        </button>
-        <button type="button" class="nav-tab" data-view="mappa">
-          <span>Mappa</span>
-        </button>
-        <button type="button" class="nav-tab" data-view="dritte">
-          <span>Treno &amp; Dritte</span>
-        </button>
-        <button type="button" class="nav-tab is-fav-tab" data-view="lista" id="tab-lista">
-          <span>♥ Scelti</span>
-          <span class="badge-count" id="nav-count-fav">0</span>
-        </button>
-      </div>
-      <div class="nav-actions">
-        <button type="button" class="nav-share-btn" id="btn-top-share" title="Copia o invia il link con le tue scelte su WhatsApp / Telegram">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          <span>Condividi scelte</span>
-        </button>
-        <a class="nav-admin-link" href="aggiungi.html" title="Aggiungi un nuovo evento, foto o GIF al sito">＋ Aggiungi</a>
-      </div>
-    </div>
-  </nav>
+<main class="main">
+  <section id="viewEsplora"></section>
+  <section id="viewQuando" class="hidden"></section>
+  <section id="viewMappa" class="hidden"></section>
+  <section id="viewInfo" class="hidden"></section>
+</main>
 
-  <main class="container">
+<nav class="dock">
+  <button class="dock-btn active" data-tab="Esplora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>Esplora</button>
+  <button class="dock-btn" data-tab="Quando"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Quando</button>
+  <button class="dock-btn" data-tab="Mappa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>Mappa</button>
+  <button class="dock-btn" data-tab="Info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>Info<span class="dock-badge hidden" id="favBadge">0</span></button>
+</nav>
 
-    <!-- VIEW 1: ESPLORA LUOGHI -->
-    <section id="view-esplora" class="view-section is-visible">
-      <div class="controls-panel">
-        <div class="vibe-row" role="tablist" aria-label="Filtra per categoria">
-          <button type="button" class="vibe-pill is-active" data-cat="all">Tutti</button>
-          <button type="button" class="vibe-pill" data-cat="must">Must-See Assoluti</button>
-          <button type="button" class="vibe-pill" data-cat="cool">Cose Fighe</button>
-          <button type="button" class="vibe-pill" data-cat="calm">Tranquilli &amp; Relax</button>
-          <button type="button" class="vibe-pill" data-cat="food">Cibo &amp; Birrerie</button>
-          <button type="button" class="vibe-pill" data-cat="trip">Gite 1–2h</button>
-          <button type="button" class="vibe-pill" data-cat="event">🎶 Eventi <span id="pill-count-event"></span></button>
-        </div>
+<div class="toast" id="toast"></div>
 
-        <div class="secondary-filters">
-          <div class="search-wrap">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="search-input" class="search-input" placeholder="Cerca posto, zona o piatto..." aria-label="Cerca luoghi" />
-          </div>
-          <div class="toggle-chips">
-            <button type="button" class="quick-chip" data-toggle="free">Gratis</button>
-            <button type="button" class="quick-chip" data-toggle="sunset">Tramonto</button>
-            <button type="button" class="quick-chip" data-toggle="indoor">Al chiuso</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="results-meta">
-        <span id="results-counter">62 luoghi mostrati</span>
-        <button type="button" class="reset-link" id="btn-reset-filters" hidden>Azzera filtri</button>
-      </div>
-
-      <div class="places-grid" id="places-grid"></div>
-    </section>
-
-    <!-- VIEW 2: ITINERARI PRONTI -->
-    <section id="view-itinerari" class="view-section">
-      <div class="itinerary-switcher">
-        <button type="button" class="itin-btn" data-itin="2g">2 Giorni · Weekend</button>
-        <button type="button" class="itin-btn is-active" data-itin="3g">3 Giorni · Ideale</button>
-        <button type="button" class="itin-btn" data-itin="4g">4 Giorni · Città + Gita</button>
-      </div>
-      <div id="itinerary-container"></div>
-    </section>
-
-    <!-- VIEW 3: MAPPA INTERATTIVA -->
-    <section id="view-mappa" class="view-section">
-      <div class="map-layout">
-        <div class="map-legend">
-          <span class="legend-item"><span class="legend-dot" style="background:#C9522E"></span>Must-See</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#7A49A5"></span>Cose Fighe</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#2F7D52"></span>Tranquilli &amp; Relax</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#C28222"></span>Cibo &amp; Birrerie</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#2E7B88"></span>Gite in Treno</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#D64363"></span>Eventi</span>
-        </div>
-        <div id="monaco-map" aria-label="Mappa interattiva dei luoghi di Monaco"></div>
-      </div>
-    </section>
-
-    <!-- VIEW 4: TRENO & DRITTE PRATICHE -->
-    <section id="view-dritte" class="view-section">
-      <div class="tips-grid" id="tips-grid"></div>
-    </section>
-
-    <!-- VIEW 5: LA NOSTRA LISTA CONDIVISIBILE -->
-    <section id="view-lista" class="view-section">
-      <div class="list-hero">
-        <div>
-          <h2 style="font-size:1.4rem; margin-bottom:4px;">Le Tappe Scelte</h2>
-          <p style="font-size:0.9rem; color:var(--ink-secondary);" id="list-subtitle">Premi ♥ sulle schede che ti piacciono, poi tocca «Invia Link Scelte al Gruppo»: chi apre il tuo link vedrà subito tutte le tappe selezionate!</p>
-        </div>
-        <div class="share-actions">
-          <button type="button" class="btn-primary-share" id="btn-share-list">Invia Link Scelte al Gruppo</button>
-          <button type="button" class="btn-secondary-share" id="btn-add-must">Carica Top 10</button>
-          <button type="button" class="btn-secondary-share" id="btn-clear-list">Svuota</button>
-        </div>
-      </div>
-      <div id="fav-places-container"></div>
-    </section>
-
-  </main>
-
-  <div class="floating-share-bar" id="floating-bar">
-    <span class="floating-label" id="floating-count">0 scelti</span>
-    <button type="button" class="floating-btn" id="floating-share-now">Invia link al gruppo</button>
-    <button type="button" class="floating-btn is-ghost" id="floating-open-list">Vedi</button>
-  </div>
-
-  <div class="toast-msg" id="toast-msg" role="status" aria-live="polite">Link copiato!</div>
-
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="dati.js"></script>
-  <script src="app.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="dati.js"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

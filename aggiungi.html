@@ -133,6 +133,14 @@
     .token-state { font-size: 0.78rem; font-weight: 700; }
     .token-state.is-ok { color: var(--ok-ink); }
     .token-state.is-missing { color: var(--err-ink); }
+    .field-label { font-size: 0.82rem; font-weight: 700; color: var(--ink-secondary); }
+    .field-label .hint { font-weight: 500; color: var(--ink-muted); font-size: 0.75rem; }
+    .genre-picks { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
+    .genre-pick { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px; border: 1.5px solid var(--border-subtle); background: var(--bg-canvas); color: var(--ink-secondary); font-size: 0.78rem; font-weight: 700; cursor: pointer; user-select: none; }
+    .genre-pick input { position: absolute; opacity: 0; pointer-events: none; }
+    .genre-pick i { width: 9px; height: 9px; border-radius: 50%; background: var(--gc, #999); display: block; flex-shrink: 0; }
+    .genre-pick:has(input:checked) { background: var(--gc, #191816); border-color: var(--gc, #191816); color: #fff; }
+    .genre-pick:has(input:focus-visible) { outline: 2px solid var(--accent-main); outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -206,6 +214,10 @@
               <option value="trip">Gita in Treno / Fuori città</option>
             </select>
           </label>
+          <div class="full">
+            <span class="field-label">Generi musicali <span class="hint">(per eventi, club e serate — il sito crea colore, icona e copertina)</span></span>
+            <div id="generi-picks" class="genre-picks" role="group" aria-label="Generi musicali"></div>
+          </div>
           <label class="full">
             Titolo *
             <input type="text" id="nome" required placeholder="Es. Christkindlmarkt Marienplatz / Concerto rock" />
@@ -307,12 +319,32 @@
       const API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/';
       const TOKEN_KEY = 'monaco_admin_token_v1';
       const PLACEHOLDER = 'img/placeholder.svg';
+      const GENRE_OPTIONS = [
+        ['techno', 'Techno', '#E11D48'],
+        ['house', 'House', '#F59E0B'],
+        ['dnb', 'DnB / Bass', '#2563EB'],
+        ['edm', 'EDM', '#A855F7'],
+        ['rock', 'Rock / Metal', '#F97316'],
+        ['hiphop', 'Hip-Hop', '#EAB308'],
+        ['jazz', 'Jazz', '#14B8A6'],
+        ['reggaeton', 'Reggaeton', '#22C55E'],
+        ['pop', 'Pop', '#EC4899'],
+        ['indie', 'Indie', '#6366F1'],
+      ];
 
       const $ = (id) => document.getElementById(id);
       const statusEl = $('status');
       let placesData = null;
       let placesSha = null;
       let previewUrl = null;
+
+      (function renderGenrePicks() {
+        const host = $('generi-picks');
+        if (!host) return;
+        host.innerHTML = GENRE_OPTIONS.map(([id, label, color]) =>
+          '<label class="genre-pick" style="--gc:' + color + '"><input type="checkbox" name="generi" value="' + id + '" /><i></i>' + label + '</label>'
+        ).join('');
+      })();
 
       function setStatus(msg, kind) {
         statusEl.textContent = msg;
@@ -454,6 +486,8 @@
         $('tickets_url').value = place.tickets_url || '';
         $('instagram').value = place.instagram || '';
         $('ra_url').value = place.ra_url || '';
+        const gs = Array.isArray(place.generi) ? place.generi : [];
+        document.querySelectorAll('#generi-picks input[type="checkbox"]').forEach((cb) => { cb.checked = gs.includes(cb.value); });
         $('verdetto').value = place.verdetto || '';
         $('dritta').value = place.dritta || '';
         $('lat').value = Number.isFinite(place.lat) ? place.lat : '';
@@ -486,6 +520,7 @@
           if (place) fillForm(place);
         } else {
           $('cat').value = 'event';
+          document.querySelectorAll('#generi-picks input[type="checkbox"]').forEach((cb) => { cb.checked = false; });
         }
       }
 
@@ -510,6 +545,8 @@
         });
         const quando = $('quando').value.trim();
         if (quando) place.quando = quando; else delete place.quando;
+        const generi = [...document.querySelectorAll('#generi-picks input[type="checkbox"]:checked')].map((cb) => cb.value);
+        if (generi.length) place.generi = generi; else delete place.generi;
         [['tiktok_url', 'tiktok_url'], ['website', 'website'], ['tickets_url', 'tickets_url'], ['instagram', 'instagram'], ['ra_url', 'ra_url']].forEach(([inputId, field]) => {
           const value = $(inputId).value.trim();
           if (value) place[field] = value; else delete place[field];

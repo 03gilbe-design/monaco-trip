@@ -2,9 +2,16 @@
 
 Repo: `03gilbe-design/monaco-trip` · Sito: **https://03gilbe-design.github.io/monaco-trip/**
 
+## Design e dati
+- Grafica e struttura riprese da v12/v13: card poster, caroselli, dock a 4 tab (Esplora, Quando, Mappa, Info), temi Notte/Chiaro/Natale.
+- I luoghi senza foto reale e tutte le serate hanno una **copertina grafica per genere musicale** (colore + icona + etichetta), niente foto segnaposto o GIF slop.
+- Generi supportati: Techno, House, DnB/Bass, EDM, Rock/Metal, Hip-Hop, Jazz, Reggaeton, Pop, Indie. In Esplora → Notte & Club compare il filtro per genere; in Mappa la legenda mostra il genere principale delle serate.
+- La mappa usa tile OpenStreetMap standard (nessuna API key/watermark).
+- `places.json` contiene `generi` per eventi e club; il campo è modificabile anche da `aggiungi.html`.
+
 ## Struttura
 - `index.html`, `styles.css`, `app.js`: guida interattiva (luoghi, itinerari, mappa, dritte, scelti condivisibili).
-- `places.json`: dati del sito (`luoghi`, `itinerari`, `dritte`). È la fonte caricata da `app.js`; `dati.js` resta solo come fallback offline.
+- `places.json`: dati del sito (`luoghi`, `itinerari`, `dritte`). È la fonte caricata da `app.js`; `dati.js` è il fallback offline rigenerato da `places.json`.
 - `aggiungi.html`: pagina di gestione per aggiungere/modificare eventi, luoghi, foto e GIF.
 - `check_images.py` / `aggiorna_foto.py`: validano `places.json` e verificano che tutte le immagini esistano.
 - `img/`: foto e GIF nuove caricate dalla pagina di gestione.

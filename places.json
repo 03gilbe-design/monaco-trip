@@ -264,7 +264,11 @@
       "dritta": "Abbinalo nella stessa serata ad Alte Utting (distano 400 metri a piedi!). Controlla il calendario weekend per mercatini vintage, concerti o clubbing.",
       "maps_q": "Bahnwärter Thiel, Tumblingerstraße 45, München",
       "tiktok_url": "https://www.tiktok.com/@fedelefreaks/video/7415654226208017697",
-      "tiktok_creator": "@fedelefreaks"
+      "tiktok_creator": "@fedelefreaks",
+      "generi": [
+        "techno",
+        "house"
+      ]
     },
     {
       "id": "justizpalast",
@@ -900,6 +904,9 @@
         "clubbing",
         "vigilia",
         "notte"
+      ],
+      "generi": [
+        "techno"
       ]
     },
     {
@@ -929,6 +936,10 @@
         "clubbing",
         "natale",
         "notte"
+      ],
+      "generi": [
+        "techno",
+        "house"
       ]
     },
     {
@@ -957,6 +968,9 @@
         "elettronica",
         "clubbing",
         "notte"
+      ],
+      "generi": [
+        "techno"
       ]
     },
     {
@@ -987,6 +1001,10 @@
         "techno",
         "clubbing",
         "notte"
+      ],
+      "generi": [
+        "house",
+        "techno"
       ]
     },
     {
@@ -1015,6 +1033,9 @@
         "clubbing",
         "vigilia",
         "notte"
+      ],
+      "generi": [
+        "house"
       ]
     },
     {
@@ -1045,6 +1066,9 @@
         "clubbing",
         "natale",
         "notte"
+      ],
+      "generi": [
+        "house"
       ]
     },
     {
@@ -1072,6 +1096,9 @@
         "electro",
         "clubbing",
         "notte"
+      ],
+      "generi": [
+        "house"
       ]
     },
     {
@@ -1099,6 +1126,10 @@
         "festival",
         "gratis",
         "notte"
+      ],
+      "generi": [
+        "techno",
+        "house"
       ]
     },
     {
@@ -1127,6 +1158,9 @@
         "clubbing",
         "natale",
         "notte"
+      ],
+      "generi": [
+        "techno"
       ]
     },
     {
@@ -1153,6 +1187,9 @@
         "elettronica",
         "clubbing",
         "notte"
+      ],
+      "generi": [
+        "techno"
       ]
     },
     {
@@ -1180,6 +1217,10 @@
         "house",
         "clubbing",
         "notte"
+      ],
+      "generi": [
+        "techno",
+        "house"
       ]
     },
     {
@@ -1208,6 +1249,9 @@
         "elettronica",
         "clubbing",
         "natale"
+      ],
+      "generi": [
+        "dnb"
       ]
     },
     {
@@ -1234,6 +1278,9 @@
         "alternative",
         "concerto",
         "non elettronica"
+      ],
+      "generi": [
+        "rock"
       ]
     },
     {
@@ -1262,6 +1309,10 @@
         "clubbing",
         "natale",
         "notte"
+      ],
+      "generi": [
+        "edm",
+        "techno"
       ]
     },
     {
@@ -1289,6 +1340,10 @@
         "club",
         "clubbing",
         "notte"
+      ],
+      "generi": [
+        "edm",
+        "techno"
       ]
     },
     {
@@ -1316,6 +1371,9 @@
         "elettronica",
         "clubbing",
         "notte"
+      ],
+      "generi": [
+        "techno"
       ]
     }
   ],
