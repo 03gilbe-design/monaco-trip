@@ -179,7 +179,10 @@
   }
 
   function renderExplore() {
-    const list = getFilteredPlaces();
+    let list = getFilteredPlaces();
+    if (state.cat === 'event') {
+      list = list.slice().sort((a, b) => String(a.id).slice(-10).localeCompare(String(b.id).slice(-10)));
+    }
     const grid = document.getElementById('places-grid');
     const counter = document.getElementById('results-counter');
     const resetBtn = document.getElementById('btn-reset-filters');
@@ -232,7 +235,7 @@
             <div class="step-note">${escapeHtml(t.nota)}</div>
             <div class="step-links">
               <a class="mini-link" href="${escapeHtml(mapsUrl(p))}" target="_blank" rel="noopener noreferrer">${SVG_PIN}<span>Google Maps</span></a>
-              <a class="mini-link is-tiktok" href="${escapeHtml(p.tiktok_url)}" target="_blank" rel="noopener noreferrer">${SVG_PLAY}<span>Video TikTok</span></a>
+              ${p.tiktok_url ? `<a class="mini-link is-tiktok" href="${escapeHtml(p.tiktok_url)}" target="_blank" rel="noopener noreferrer">${SVG_PLAY}<span>Video TikTok</span></a>` : ''}
               <button type="button" class="mini-link" data-focus-map="${escapeHtml(p.id)}">${SVG_COMPASS}<span>Su mappa</span></button>
             </div>
           </div>
@@ -516,6 +519,9 @@
   function init() {
     document.getElementById('stat-tot-places').textContent = String(LUOGHI.length);
     document.getElementById('nav-count-all').textContent = String(LUOGHI.length);
+    const evCount = LUOGHI.filter((p) => p.cat === 'event').length;
+    const evPill = document.getElementById('pill-count-event');
+    if (evPill) evPill.textContent = evCount ? `(${evCount})` : '';
     loadSavedState();
     renderExplore();
     renderItineraries();
