@@ -1,0 +1,12 @@
+{
+  "note": "Esempio di elenco provider/modelli di backup da adattare alla tua configurazione OpenCode",
+  "primary": {
+    "provider": "deepseek",
+    "model": "deepseek-chat"
+  },
+  "fallbacks": [
+    { "provider": "openrouter", "model": "meta-llama/llama-3.3-70b-instruct:free" },
+    { "provider": "google", "model": "gemini-2.0-flash" },
+    { "provider": "groq", "model": "llama-3.3-70b-versatile" }
+  ]
+}

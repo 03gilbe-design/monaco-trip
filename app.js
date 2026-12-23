@@ -2,10 +2,10 @@
 (function () {
   'use strict';
 
-  const LUOGHI = window.MONACO_LUOGHI || [];
-  const ITINERARI = window.MONACO_ITINERARI || {};
-  const DRITTE = window.MONACO_DRITTE || [];
-  const BY_ID = Object.fromEntries(LUOGHI.map((p) => [p.id, p]));
+  let LUOGHI = window.MONACO_LUOGHI || [];
+  let ITINERARI = window.MONACO_ITINERARI || {};
+  let DRITTE = window.MONACO_DRITTE || [];
+  let BY_ID = Object.fromEntries(LUOGHI.map((p) => [p.id, p]));
 
   const CAT_LABELS = {
     must: 'Must-See',
@@ -13,6 +13,7 @@
     calm: 'Tranquillo',
     food: 'Cibo & Sera',
     trip: 'Gita Treno',
+    event: 'Evento',
   };
 
   const CAT_PIN_COLORS = {
@@ -21,6 +22,7 @@
     calm: '#2F7D52',
     food: '#C28222',
     trip: '#2E7B88',
+    event: '#D64363',
   };
 
   const SVG_PIN = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
@@ -108,31 +110,38 @@
   function renderPlaceCard(p) {
     const isSaved = state.saved.has(p.id);
     const freeClass = p.fascia === 'free' ? ' is-free' : '';
+    const isGif = /\.gif(\?|#|$)/i.test(p.img || '');
+    const hasCoords = Number.isFinite(p.lat) && Number.isFinite(p.lng);
+    const metaTags = [];
+    if (p.quando) metaTags.push(`<span class="meta-tag is-when">📅 ${escapeHtml(p.quando)}</span>`);
+    if (p.prezzo) metaTags.push(`<span class="meta-tag${freeClass}">${escapeHtml(p.prezzo)}</span>`);
+    if (p.tempo) metaTags.push(`<span class="meta-tag">${escapeHtml(p.tempo)}</span>`);
+    if (p.quartiere) metaTags.push(`<span class="meta-tag">${escapeHtml(p.quartiere)}</span>`);
+
+    const actions = [];
+    actions.push(`<a class="btn-action btn-maps" href="${escapeHtml(mapsUrl(p))}" target="_blank" rel="noopener noreferrer">${SVG_PIN}<span>Google Maps</span></a>`);
+    if (p.tiktok_url) {
+      actions.push(`<a class="btn-action btn-tiktok" href="${escapeHtml(p.tiktok_url)}" target="_blank" rel="noopener noreferrer" title="Video TikTok di ${escapeHtml(p.tiktok_creator || '')}">${SVG_PLAY}<span>Video TikTok</span></a>`);
+    }
+    actions.push(`<button type="button" class="btn-action btn-map-pin" data-focus-map="${escapeHtml(p.id)}" title="Mostra posizione sulla mappa">${SVG_COMPASS}<span>Su mappa</span></button>`);
+
     return `
       <article class="place-card" data-id="${escapeHtml(p.id)}">
         <div class="card-media">
           <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.nome)}" loading="lazy" width="960" height="640" />
           <span class="cat-badge" data-cat="${escapeHtml(p.cat)}">${escapeHtml(CAT_LABELS[p.cat] || p.cat)}</span>
+          ${isGif ? '<span class="media-badge">GIF</span>' : ''}
           <button type="button" class="fav-btn${isSaved ? ' is-saved' : ''}" data-fav-id="${escapeHtml(p.id)}" aria-pressed="${isSaved}">
             <span>${isSaved ? '♥ Scelto' : '♡ Salva'}</span>
           </button>
         </div>
         <div class="card-body">
           <h3 class="card-title">${escapeHtml(p.nome)}</h3>
-          <p class="card-verdict">${escapeHtml(p.verdetto)}</p>
-          <div class="meta-list">
-            <span class="meta-tag${freeClass}">${escapeHtml(p.prezzo)}</span>
-            <span class="meta-tag">${escapeHtml(p.tempo)}</span>
-            <span class="meta-tag">${escapeHtml(p.quartiere)}</span>
-          </div>
-          <div class="tip-box">
-            <span class="tip-label">Dritta</span>
-            ${escapeHtml(p.dritta)}
-          </div>
-          <div class="card-actions">
-            <a class="btn-action btn-maps" href="${escapeHtml(mapsUrl(p))}" target="_blank" rel="noopener noreferrer">${SVG_PIN}<span>Google Maps</span></a>
-            <a class="btn-action btn-tiktok" href="${escapeHtml(p.tiktok_url)}" target="_blank" rel="noopener noreferrer" title="Video TikTok di ${escapeHtml(p.tiktok_creator)}">${SVG_PLAY}<span>Video TikTok</span></a>
-            <button type="button" class="btn-action btn-map-pin" data-focus-map="${escapeHtml(p.id)}" title="Mostra posizione sulla mappa">${SVG_COMPASS}<span>Su mappa</span></button>
+          ${p.verdetto ? `<p class="card-verdict">${escapeHtml(p.verdetto)}</p>` : ''}
+          <div class="meta-list">${metaTags.join('')}</div>
+          ${p.dritta ? `<div class="tip-box"><span class="tip-label">Dritta</span>${escapeHtml(p.dritta)}</div>` : ''}
+          <div class="card-actions" style="grid-template-columns:repeat(${actions.length},minmax(0,1fr));">
+            ${actions.join('')}
           </div>
         </div>
       </article>
@@ -147,7 +156,7 @@
       if (state.sunsetOnly && !p.sunset) return false;
       if (state.indoorOnly && !p.indoor) return false;
       if (q) {
-        const hay = `${p.nome} ${p.quartiere} ${p.verdetto} ${p.dritta} ${p.prezzo}`.toLowerCase();
+        const hay = `${p.nome} ${p.quartiere || ''} ${p.verdetto || ''} ${p.dritta || ''} ${p.prezzo || ''} ${p.quando || ''} ${p.tags || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -167,7 +176,7 @@
     }
 
     if (!list.length) {
-      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p style="font-weight:700;margin-bottom:6px;">Nessun luogo con questi filtri</p><p style="font-size:0.88rem;">Prova ad azzerare i filtri per rivedere tutte le 46 tappe.</p></div>`;
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p style="font-weight:700;margin-bottom:6px;">Nessun luogo con questi filtri</p><p style="font-size:0.88rem;">Prova ad azzerare i filtri per rivedere tutte le ${LUOGHI.length} tappe.</p></div>`;
       return;
     }
     grid.innerHTML = list.map(renderPlaceCard).join('');
@@ -300,6 +309,7 @@
     });
 
     LUOGHI.forEach((p) => {
+      if (!Number.isFinite(p.lat) || !Number.isFinite(p.lng)) return;
       const color = CAT_PIN_COLORS[p.cat] || '#B85233';
       const icon = L.divIcon({
         className: 'custom-pin',
@@ -500,9 +510,28 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
+  function applyData(data) {
+    if (Array.isArray(data)) {
+      LUOGHI = data;
+    } else if (data && typeof data === 'object') {
+      if (Array.isArray(data.luoghi)) LUOGHI = data.luoghi;
+      if (data.itinerari && typeof data.itinerari === 'object') ITINERARI = data.itinerari;
+      if (Array.isArray(data.dritte)) DRITTE = data.dritte;
+    }
+    BY_ID = Object.fromEntries(LUOGHI.map((p) => [p.id, p]));
   }
+
+  async function bootstrap() {
+    try {
+      const res = await fetch('places.json', { cache: 'no-store' });
+      if (res.ok) applyData(await res.json());
+    } catch (_) {}
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  }
+
+  bootstrap();
 })();

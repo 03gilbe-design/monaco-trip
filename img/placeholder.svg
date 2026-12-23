@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-label="Immagine in arrivo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F9EAE4"/>
+      <stop offset="1" stop-color="#F2ECE2"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="640" fill="url(#bg)"/>
+  <circle cx="480" cy="280" r="72" fill="none" stroke="#B85233" stroke-width="10" opacity="0.55"/>
+  <path d="M450 320l38-44 26 28 18-20 38 48" fill="none" stroke="#B85233" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+  <text x="480" y="430" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#45413B">Monaco 2026</text>
+  <text x="480" y="468" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#5F5A52">foto in arrivo</text>
+</svg>

@@ -40,6 +40,10 @@
   --cat-trip-ink: #1D5863;
   --cat-trip-pin: #2E7B88;
 
+  --cat-event-bg: #FDE7EC;
+  --cat-event-ink: #A21D3D;
+  --cat-event-pin: #D64363;
+
   --fav-bg: #FCE4E8;
   --fav-ink: #A62644;
 
@@ -274,6 +278,31 @@ button, input, a {
   background: #F4D8CE;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-admin-link {
+  text-decoration: none;
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 7px 12px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-admin-link:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
 /* ==================== VIEW SECTIONS ==================== */
 .view-section {
   display: none;
@@ -354,6 +383,11 @@ button, input, a {
   background: var(--cat-trip-bg);
   color: var(--cat-trip-ink);
   border-color: var(--cat-trip-pin);
+}
+.vibe-pill[data-cat="event"].is-active {
+  background: var(--cat-event-bg);
+  color: var(--cat-event-ink);
+  border-color: var(--cat-event-pin);
 }
 
 .secondary-filters {
@@ -512,6 +546,21 @@ button, input, a {
 .cat-badge[data-cat="calm"] { background: var(--cat-calm-bg); color: var(--cat-calm-ink); }
 .cat-badge[data-cat="food"] { background: var(--cat-food-bg); color: var(--cat-food-ink); }
 .cat-badge[data-cat="trip"] { background: var(--cat-trip-bg); color: var(--cat-trip-ink); }
+.cat-badge[data-cat="event"] { background: var(--cat-event-bg); color: var(--cat-event-ink); }
+
+.media-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(25, 24, 22, 0.82);
+  color: #fff;
+}
 
 .fav-btn {
   position: absolute;
@@ -584,6 +633,12 @@ button, input, a {
 .meta-tag.is-free {
   background: var(--cat-calm-bg);
   color: var(--cat-calm-ink);
+}
+
+.meta-tag.is-when {
+  background: var(--cat-event-bg);
+  color: var(--cat-event-ink);
+  font-weight: 700;
 }
 
 .tip-box {
